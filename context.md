@@ -81,4 +81,6 @@ func AccountOf(r *http.Request) *object.Account {
 # 参考
 https://zenn.dev/hsaki/books/golang-context/viewer/definition
 
+https://shogo82148.github.io/blog/2017/02/16/go-sql-proxy-in-go18/
+
 https://medium.com/@agatan/http%E3%82%B5%E3%83%BC%E3%83%90%E3%81%A8context-context-7211433d11e6
