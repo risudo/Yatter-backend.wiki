@@ -83,5 +83,37 @@ func initMockDB(config dao.DBConfig) (*sqlx.DB, error) {
 }
 ```
 
+# 詰まったところ
+テスト用のデータベースコンテナを作成して接続しようとしたけどうまくいかなかった。
+
+docker-compose.yml
+```yml
+...
+
+  test-mysql:
+    image: mysql:5.7
+    command: "mysqld --character-set-server=utf8mb4 --collation-server=utf8mb4_bin --default-time-zone='+9:00'"
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_DATABASE: test-yatter
+      MYSQL_ALLOW_EMPTY_PASSWORD: "true"
+      MYSQL_USER: test-yatter
+      MYSQL_PASSWORD: test-yatter
+    volumes:
+      - "./.data/test-mysql:/var/lib/mysql"
+      - "./ddl:/docker-entrypoint-initdb.d"
+    restart: on-failure
+
+```
+
+環境変数で指定するhostのポート番号は3307だと思ってたけど3306が正しいみたい。
+なんでかはよく分からない。
+```
+TEST_MYSQL_HOST=test-mysql:3306
+```
+
+https://forum.golangbridge.org/t/panic-dial-tcp-192-168-160-2-connect-connection-refused-needed-help/22420
+
 # 参考
 https://egawata.hatenablog.com/entry/2016/10/16/214147
