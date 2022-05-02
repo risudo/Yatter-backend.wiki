@@ -8,5 +8,9 @@ curl -X 'POST' \
   -F 'description=test'
 ```
 
+# SQLクエリ
+1回のクエリでstatusテーブルの情報とattachmentテーブルの情報を持ってくるのは諦めて2回にした。
+timelineでN+1になってる。
+
 # 参考
 https://www.twihike.dev/docs/golang-web/forms
