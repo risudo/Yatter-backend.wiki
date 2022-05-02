@@ -1,3 +1,26 @@
+# テーブル作成
+
+
+```sql
+CREATE TABLE `attachment` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `type` varchar(255) NOT NULL,
+  `url` varchar(255) NOT NULL UNIQUE,
+  `description` text,
+  PRIMARY KEY (`id`)
+);
+
+CREATE TABLE `status_contain_attachment` (
+  `status_id` bigint(20) NOT NULL,
+  `attachment_id` bigint(20) NOT NULL,
+  PRIMARY KEY (`status_id`, `attachment_id`),
+  CONSTRAINT `fk_status_id` FOREIGN KEY (`status_id`) REFERENCES `status` (`id`),
+  CONSTRAINT `fk_attachment_id` FOREIGN KEY (`attachment_id`) REFERENCES `attachment` (`id`)
+);
+
+```
+
+# パース
 こんな感じで送られてくる
 ```sh
 curl -X 'POST' \
