@@ -38,7 +38,6 @@ TEST_MYSQL_DATABASE=test-yatter
 TEST_MYSQL_USER=test-yatter
 TEST_MYSQL_PASSWORD=test-yatter
 TEST_MYSQL_HOST=test-mysql:3306
-
 ```
 
 環境変数から必要な情報を持ってくる。
