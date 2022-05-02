@@ -25,7 +25,24 @@ golangにおいてDSNを指定する時のフォーマット
 
 # 実装例
 
-環境変数から必要な情報を持ってくる
+コンテナ作成時にデータベース接続に必要な環境変数を設定する
+```
+ENV=Development
+MYSQL_DATABASE=yatter
+MYSQL_USER=yatter
+MYSQL_PASSWORD=yatter
+MYSQL_HOST=mysql:3306
+MYSQL_TRACE=
+MYSQL_TZ=
+TEST_MYSQL_DATABASE=test-yatter
+TEST_MYSQL_USER=test-yatter
+TEST_MYSQL_PASSWORD=test-yatter
+TEST_MYSQL_HOST=test-mysql:3306
+
+```
+
+環境変数から必要な情報を持ってくる。
+
 ```go
 func database() string {
 	v, err := getString("TEST_MYSQL_DATABASE")
