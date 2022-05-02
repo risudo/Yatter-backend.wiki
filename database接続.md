@@ -1,3 +1,5 @@
+# Open()で接続する
+
 ```go
 func sqlx.Open(driverName string, dataSourceName string) (*sqlx.DB, error)
 ```
@@ -9,3 +11,60 @@ func sqlx.Open(driverName string, dataSourceName string) (*sqlx.DB, error)
 > Open は，データベースへの接続を作成せずにその引数を検証するだけです。データソース名が有効であることを確認するには， Ping を呼び出します。
 > 
 > 返された DB は，複数のゴルーチンによる平行使用に対して安全であり，独自のアイドル接続プールを維持します。したがって， OpenDB 関数は一度だけ呼び出されるべきです。 DB を閉じる必要はめったにありません。
+
+# DSNとは
+Data Source Name
+
+データベースの接続情報に付けられる識別用の名前
+
+golangにおいてDSNを指定する時のフォーマット
+```
+[username[:password]@][protocol[(address)]]/dbname[?param1=value1&...¶mN=valueN]
+```
+
+
+# 実装例
+
+環境変数から必要な情報を持ってくる
+```go
+func database() string {
+	v, err := getString("TEST_MYSQL_DATABASE")
+	if err != nil {
+		panic(err)
+	}
+	return v
+}
+
+
+func testMySQLConfig() *mysql.Config {
+	cfg := mysql.NewConfig()
+
+	cfg.ParseTime = true
+	cfg.Loc = location()
+	if host := host(); host != "" {
+		cfg.Net = "tcp"
+		cfg.Addr = host
+	}
+	cfg.User = user()
+	cfg.Passwd = password()
+	cfg.DBName = database()
+
+	return cfg
+}
+```
+
+FormatDSNが便利
+```go
+func initMockDB(config dao.DBConfig) (*sqlx.DB, error) {
+	driverName := "mysql"
+	db, err := sqlx.Open(driverName, config.FormatDSN())
+	if err != nil {
+		return nil, fmt.Errorf("sqlx.Open failed: %w", err)
+	}
+
+	return db, nil
+}
+```
+
+# 参考
+https://egawata.hatenablog.com/entry/2016/10/16/214147
