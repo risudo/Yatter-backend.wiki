@@ -107,13 +107,13 @@ docker-compose.yml
 
 ```
 
-環境変数で指定するhostのポート番号は3307だと思ってたけど3306が正しいみたい。
-なんでかはよく分からない。
+環境変数で指定するhostのポート番号はhost側のポート番号の`3307`だと思ってたけどコンテナ側のポートの`3306`が正しいみたい。
 ```
 TEST_MYSQL_HOST=test-mysql:3306
 ```
+ホストからではなくてコンテナ間で接続するからかな。
 
-https://forum.golangbridge.org/t/panic-dial-tcp-192-168-160-2-connect-connection-refused-needed-help/22420
+あんまり参考にはならないけど同じ症状の人：https://forum.golangbridge.org/t/panic-dial-tcp-192-168-160-2-connect-connection-refused-needed-help/22420
 
 # 参考
 https://egawata.hatenablog.com/entry/2016/10/16/214147
