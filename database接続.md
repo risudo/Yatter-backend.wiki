@@ -12,6 +12,11 @@ func sqlx.Open(driverName string, dataSourceName string) (*sqlx.DB, error)
 > 
 > 返された DB は，複数のゴルーチンによる平行使用に対して安全であり，独自のアイドル接続プールを維持します。したがって， OpenDB 関数は一度だけ呼び出されるべきです。 DB を閉じる必要はめったにありません。
 
+Pingでデータベースとの接続を検証できる
+```go
+func (db *DB) Ping() error
+```
+
 # DSNとは
 Data Source Name
 
