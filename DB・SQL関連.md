@@ -23,4 +23,4 @@ Accountのusernameとattachmentのurlはユニーク制約をつけた。
 
 # 反省点・今後の課題
 - トランザクションを使っていないので、例えば、同時に同じ名前でアカウントを作成しようとするとdbがエラーを吐いてinternal server errorとなる。
-- 
+- attachment付きのstatusの情報を1回のクエリで持ってくることができなかった。解決策も分からない。
