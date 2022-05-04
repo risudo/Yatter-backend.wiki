@@ -18,6 +18,7 @@ func (db *DB) Ping() error
 ```
 # タイムアウトや接続数の設定
 
+https://qiita.com/taka23kz/items/5e02501d4c766ed4530d
 http://dsas.blog.klab.org/archives/2018-02/configure-sql-db.html
 
 # DSNとは
