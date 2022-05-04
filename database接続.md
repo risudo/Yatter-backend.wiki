@@ -1,4 +1,4 @@
-# Open()で接続する
+# Open()でコネクションプールを得る
 
 ```go
 func sqlx.Open(driverName string, dataSourceName string) (*sqlx.DB, error)
@@ -16,6 +16,9 @@ Pingでデータベースとの接続を検証できる
 ```go
 func (db *DB) Ping() error
 ```
+# タイムアウトや接続数の設定
+
+http://dsas.blog.klab.org/archives/2018-02/configure-sql-db.html
 
 # DSNとは
 Data Source Name
