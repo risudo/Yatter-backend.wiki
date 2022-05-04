@@ -44,5 +44,11 @@ func main() {
 }
 ```
 
+# サーバー側実装
+これなんだ
+```go
+	err := r.ParseMultipartForm(32 << 20)
+
+```
 # 参考
 https://medium.com/eureka-engineering/multipart-file-upload-in-golang-c4a8eb15a3ee
