@@ -52,3 +52,5 @@ func main() {
 ```
 # 参考
 https://medium.com/eureka-engineering/multipart-file-upload-in-golang-c4a8eb15a3ee
+
+https://www.twihike.dev/docs/golang-web/forms
