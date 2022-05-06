@@ -18,7 +18,14 @@ func (db *DB) Ping() error
 ```
 # タイムアウトや接続数の設定
 
+| メソッド名 | 説明 |
+| ---   | ----   |
+| func (db *DB) SetMaxOpenConns(n int) | 接続の最大数を設定。 nに0以下の値を設定で、接続数無制限。 |
+| func (db *DB) SetMaxIdleConns(n int) | コネクションプールの最大接続数を設定。 |
+| func (db *DB) SetConnMaxLifetime(d time.Duration) | 接続の再利用が可能な時間を設定。dに0以下の値を設定で、ずっと再利用可能。 |
+
 https://qiita.com/taka23kz/items/5e02501d4c766ed4530d
+
 http://dsas.blog.klab.org/archives/2018-02/configure-sql-db.html
 
 # DSNとは
