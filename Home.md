@@ -20,12 +20,12 @@ Twitter的な仮想サービス、"Yatter"のバックエンドAPIの実装
 # 使い方
 ## 起動
 - フォアグラウンドで起動
-```sh
+```
 $ docker-compose up
 ```
 
 - バックグランドで起動
-```sh
+```
 $ docker-compose up -d
 ```
 
@@ -34,6 +34,11 @@ http://localhost:8081
 
 ## phpMyAdminにアクセス
 http://localhost:8888
+
+## テスト実行
+```
+$ docker-compose exec web make test
+```
 
 ## 終了
 
