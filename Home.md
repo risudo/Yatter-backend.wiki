@@ -12,7 +12,7 @@ Twitter的な仮想サービス、"Yatter"のバックエンドAPIの実装
 - Go
 - MySQL
 - swagger
-- phpMyAdmin
+- phpMyAdmin(これは勝手に追加して使ってる)
 
 ## コンテナ構成イメージ
 ![system_configuration](https://user-images.githubusercontent.com/76856052/167279288-369fc625-d8aa-45bf-b7fa-185528fe1deb.png)
