@@ -30,6 +30,11 @@ mediaとstatusは多対多の関係
 
 Accountのusernameとattachmentのurlはユニーク制約をつけた。
 
+# プレースホルダを使う理由
+Qiita書いた
+
+https://qiita.com/sudo00/items/eaa87db36007ee8b0bd5
+
 # 反省点・今後の課題
 - トランザクションを使っていないので、例えば、同時に同じ名前でアカウントを作成しようとするとdbがエラーを吐いてinternal server errorとなる。
 - attachment付きのstatusの情報を1回のクエリで持ってくることができなかった。
