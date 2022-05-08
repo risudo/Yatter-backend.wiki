@@ -14,4 +14,29 @@ Twitter的な仮想サービス、"Yatter"のバックエンドAPIの実装
 - swagger
 - phpMyAdmin
 
+## コンテナ構成イメージ
+![system_configuration](https://user-images.githubusercontent.com/76856052/167279288-369fc625-d8aa-45bf-b7fa-185528fe1deb.png)
+
 # 使い方
+## 起動
+- フォアグラウンドで起動
+```sh
+$ docker-compose up
+```
+
+- バックグランドで起動
+```sh
+$ docker-compose up -d
+```
+
+## Swagger UIにアクセス
+http://localhost:8081
+
+## phpMyAdminにアクセス
+http://localhost:8888
+
+##
+ 終了
+```
+docker-compose down
+```
