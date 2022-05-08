@@ -23,17 +23,17 @@
 
 mediaとstatusは多対多の関係
 
+# プレースホルダを使う理由
+Qiita書いた
+
+https://qiita.com/sudo00/items/eaa87db36007ee8b0bd5
+
 # その他
 トランザクションを使って実装していないので、同時にアクセスが来た場合にエラーを出したい。
 
 ↓
 
 Accountのusernameとattachmentのurlはユニーク制約をつけた。
-
-# プレースホルダを使う理由
-Qiita書いた
-
-https://qiita.com/sudo00/items/eaa87db36007ee8b0bd5
 
 # 反省点・今後の課題
 - トランザクションを使っていないので、例えば、同時に同じ名前でアカウントを作成しようとするとdbがエラーを吐いてinternal server errorとなる。
