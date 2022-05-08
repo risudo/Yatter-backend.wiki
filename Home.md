@@ -35,8 +35,8 @@ http://localhost:8081
 ## phpMyAdminにアクセス
 http://localhost:8888
 
-##
- 終了
+## 終了
+
 ```
 docker-compose down
 ```
