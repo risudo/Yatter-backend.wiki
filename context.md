@@ -21,6 +21,7 @@ if err != nil {
 ```
 
 2. インメモリKVS
+
 KVS：Key-Value Store
 
 `context.WithValue`を使ってユーザ認証の結果を保持する
